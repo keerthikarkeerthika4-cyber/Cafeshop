@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Browse Cars | ApexDrive Showroom{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Our Showroom Inventory</h1>
+    <p class="text-muted mb-0">Search by name or filter by brand, fuel type, and price range.</p>
+  </div>
+  <span class="badge bg-dark fs-6">{{ cars|length }} vehicle{{ cars|length|pluralize }}</span>
+</div>
+
+<form method="get" action="{% url 'showroom:car_list' %}" class="card card-body shadow-sm border-0 mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label for="search-name" class="form-label small fw-semibold">Car Name</label>
+      <input type="text" id="search-name" name="q" value="{{ filters.q }}" class="form-control" placeholder="e.g., Camry, Ioniq 5">
+    </div>
+
+    <div class="col-md-2">
+      <label for="filter-brand" class="form-label small fw-semibold">Brand</label>
+      <select id="filter-brand" name="brand" class="form-select">
+        <option value="">All Brands</option>
+        {% for b in brands %}
+          <option value="{{ b }}" {% if filters.brand == b %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label for="filter-fuel" class="form-label small fw-semibold">Fuel Type</label>
+      <select id="filter-fuel" name="fuel_type" class="form-select">
+        <option value="">All Fuel Types</option>
+        {% for val, label in fuel_choices %}
+          <option value="{{ val }}" {% if filters.fuel_type == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label for="min-price" class="form-label small fw-semibold">Min Price (&#8377;)</label>
+      <input type="number" id="min-price" name="min_price" value="{{ filters.min_price }}" min="0" step="10000" class="form-control" placeholder="0">
+    </div>
+
+    <div class="col-md-2">
+      <label for="max-price" class="form-label small fw-semibold">Max Price (&#8377;)</label>
+      <input type="number" id="max-price" name="max_price" value="{{ filters.max_price }}" min="0" step="10000" class="form-control" placeholder="Any">
+    </div>
+
+    <div class="col-md-1 d-grid">
+      <button type="submit" class="btn btn-dark">Go</button>
+    </div>
+  </div>
+  {% if filters.q or filters.brand or filters.fuel_type or filters.min_price or filters.max_price %}
+    <div class="mt-2">
+      <a href="{% url 'showroom:car_list' %}" class="small text-decoration-none">Clear all filters</a>
+    </div>
+  {% endif %}
+</form>
+
+{% if cars %}
+  <div class="row g-4">
+    {% for car in cars %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm car-card overflow-hidden">
+          {% if car.image %}
+            <img src="{{ car.image.url }}" class="car-card-img" alt="{{ car.brand }} {{ car.name }}">
+          {% else %}
+            <div class="car-card-img car-placeholder">{{ car.brand }} {{ car.name }}</div>
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <h2 class="h5 fw-bold mb-0">{{ car.brand }} {{ car.name }}</h2>
+              <span class="badge bg-secondary">{{ car.model_year }}</span>
+            </div>
+            <p class="fw-semibold text-primary fs-5 mb-2">&#8377;{{ car.price|floatformat:0|intcomma }}</p>
+            <p class="small text-muted mb-3">
+              {{ car.get_fuel_type_display }} &bull; {{ car.get_transmission_display }} &bull; {{ car.mileage }}
+            </p>
+            <a href="{% url 'showroom:car_detail' car.pk %}" class="btn btn-outline-dark mt-auto">View Details &amp; Book</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-light border text-center py-5">
+    <h2 class="h5 fw-semibold">No matching vehicles found</h2>
+    <p class="text-muted mb-3">Try broadening your search or clearing the active filters.</p>
+    <a href="{% url 'showroom:car_list' %}" class="btn btn-dark btn-sm">Reset Filters</a>
+  </div>
+{% endif %}
+{% endblock %}

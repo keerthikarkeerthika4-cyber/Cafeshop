@@ -1,0 +1,4 @@
+# Install this file instead of requirements.txt when using MySQL.
+# (Includes requirements.txt plus the MySQL driver.)
+-r requirements.txt
+mysqlclient>=2.2.4

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enjoy curated food and coffee combo offers with attractive discounts at THE SAFFRON NOOK.">
+  <title>Combo Offers | THE SAFFRON NOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="combos">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="The Saffron Nook Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="18.5" stroke="#B87A34" stroke-width="1.3"/>
+          <path d="M12 24.5C12 28.642 15.582 31 20 31C24.418 31 28 28.642 28 24.5V19H12V24.5Z" stroke="#3A261D" stroke-width="1.4"/>
+          <path d="M28 20.5H30C31.38 20.5 32.5 21.62 32.5 23C32.5 24.38 31.38 25.5 30 25.5H28" stroke="#3A261D" stroke-width="1.3"/>
+          <path d="M17.5 14.5C17.5 12.6 19.5 12.2 19.5 10.2" stroke="#B87A34" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M22.5 15C22.5 13.4 24 12.8 24 11" stroke="#B87A34" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">The Saffron Nook</span>
+          <span class="brand-sub">Cafe &amp; Patisserie</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="combos.html" class="nav-link active">Combos</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="locations.html" class="nav-link">Locations</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      
+        <div class="nav-auth">
+          {% if user.is_authenticated %}
+          <span class="nav-user" title="Signed in as {{ user.get_username }}">
+            <span class="nav-user-dot" aria-hidden="true"></span>
+            <span class="nav-user-name">{{ user.get_username|truncatechars:14 }}</span>
+          </span>
+          <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="nav-link nav-link-btn">Logout</button>
+          </form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}" class="nav-link">Sign In</a>
+          <a href="{% url 'accounts:signup' %}" class="nav-link nav-link--pill">Sign Up</a>
+          {% endif %}
+        </div>
+      </nav>
+
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="flash-stack" role="status" aria-live="polite">
+    {% for message in messages %}
+    <div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+
+  <div class="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <div>
+      <div class="mobile-drawer-header">
+        <span class="brand-name" style="font-size:1.15rem;">The Saffron Nook</span>
+        <button type="button" class="mobile-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="menu.html" class="mobile-nav-link">Food Menu</a>
+        <a href="combos.html" class="mobile-nav-link active">Combo Offers</a>
+        <a href="reviews.html" class="mobile-nav-link">Reviews</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="locations.html" class="mobile-nav-link">Our Locations</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+      
+        <div class="mobile-auth">
+          {% if user.is_authenticated %}
+          <p class="mobile-auth-user">Signed in as <strong>{{ user.get_username }}</strong></p>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline btn-block">Logout</button>
+          </form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-block">Sign In</a>
+          <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-block">Create Account</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-drawer-footer">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:1.05rem; color:var(--espresso); margin-bottom:0.35rem;">
+        “Life is better with coffee and sweet moments.”
+      </p>
+      <p>Mon – Sun: 8:00 AM – 10:30 PM</p>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow eyebrow--center">Exclusive Pairings</span>
+        <h1>Combo Offers</h1>
+        <p>
+          Thoughtfully paired pastries, cakes, savory bites, and specialty beverages — crafted to share and priced with up to 26% savings.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div style="display:flex; flex-direction:column; gap:2.25rem;" id="combos-grid"></div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container quote-inner reveal">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p class="quote-text">A Little Taste of Happiness in Every Bite.</p>
+        <span class="quote-caption">Available at all 7 locations · Dine-in &amp; Takeaway</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="37" height="37" rx="18.5" stroke="#D9B078" stroke-width="1.3"/>
+              <path d="M12 24.5C12 28.642 15.582 31 20 31C24.418 31 28 28.642 28 24.5V19H12V24.5Z" stroke="#D9B078" stroke-width="1.4"/>
+              <path d="M28 20.5H30C31.38 20.5 32.5 21.62 32.5 23C32.5 24.38 31.38 25.5 30 25.5H28" stroke="#D9B078" stroke-width="1.3"/>
+              <path d="M17.5 14.5C17.5 12.6 19.5 12.2 19.5 10.2" stroke="#D9B078" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M22.5 15C22.5 13.4 24 12.8 24 11" stroke="#D9B078" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">The Saffron Nook</span>
+              <span class="brand-sub">Cafe &amp; Patisserie</span>
+            </span>
+          </a>
+          <p class="footer-tagline">“A Little Taste of Happiness in Every Bite.”</p>
+          <p class="footer-desc">
+            A calm, warm cafe experience uniting specialty coffee, delicate patisserie, and heartfelt hospitality across India.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Food Menu</a></li>
+            <li><a href="combos.html">Combo Offers</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Brand</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="locations.html">Our Locations</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-meta">
+          <h4>Hours &amp; Contact</h4>
+          <p>Mon – Sun: 8:00 AM – 10:30 PM</p>
+          <p><a href="mailto:hello@thesaffronnook.example">hello@thesaffronnook.example</a></p>
+          <p>+91 00000 00000</p>
+          <p style="font-size:0.76rem; color:rgba(242,235,224,0.5);">Placeholder contact details</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> THE SAFFRON NOOK. All rights reserved.</span>
+        <span>Life is better with coffee and sweet moments.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

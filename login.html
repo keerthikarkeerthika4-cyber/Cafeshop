@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to The Saffron Nook with your username and password.">
+  <title>Sign In | THE SAFFRON NOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="account">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="The Saffron Nook Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="18.5" stroke="#B87A34" stroke-width="1.3"/>
+          <path d="M12 24.5C12 28.642 15.582 31 20 31C24.418 31 28 28.642 28 24.5V19H12V24.5Z" stroke="#3A261D" stroke-width="1.4"/>
+          <path d="M28 20.5H30C31.38 20.5 32.5 21.62 32.5 23C32.5 24.38 31.38 25.5 30 25.5H28" stroke="#3A261D" stroke-width="1.3"/>
+          <path d="M17.5 14.5C17.5 12.6 19.5 12.2 19.5 10.2" stroke="#B87A34" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M22.5 15C22.5 13.4 24 12.8 24 11" stroke="#B87A34" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">The Saffron Nook</span>
+          <span class="brand-sub">Cafe &amp; Patisserie</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/menu.html" class="nav-link">Menu</a>
+        <a href="/combos.html" class="nav-link">Combos</a>
+        <a href="/reviews.html" class="nav-link">Reviews</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="/locations.html" class="nav-link">Locations</a>
+        <a href="/contact.html" class="nav-link">Contact</a>
+        <div class="nav-auth">
+          {% if user.is_authenticated %}
+          <span class="nav-user" title="Signed in as {{ user.get_username }}">
+            <span class="nav-user-dot" aria-hidden="true"></span>
+            <span class="nav-user-name">{{ user.get_username|truncatechars:14 }}</span>
+          </span>
+          <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="nav-link nav-link-btn">Logout</button>
+          </form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}" class="nav-link active" aria-current="page">Sign In</a>
+          <a href="{% url 'accounts:signup' %}" class="nav-link nav-link--pill">Sign Up</a>
+          {% endif %}
+        </div>
+      </nav>
+
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="flash-stack" role="status" aria-live="polite">
+    {% for message in messages %}
+    <div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <div>
+      <div class="mobile-drawer-header">
+        <span class="brand-name" style="font-size:1.15rem;">The Saffron Nook</span>
+        <button type="button" class="mobile-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/menu.html" class="mobile-nav-link">Food Menu</a>
+        <a href="/combos.html" class="mobile-nav-link">Combo Offers</a>
+        <a href="/reviews.html" class="mobile-nav-link">Reviews</a>
+        <a href="/about.html" class="mobile-nav-link">About Us</a>
+        <a href="/locations.html" class="mobile-nav-link">Our Locations</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact Us</a>
+        <div class="mobile-auth">
+          {% if user.is_authenticated %}
+          <p class="mobile-auth-user">Signed in as <strong>{{ user.get_username }}</strong></p>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline btn-block">Logout</button>
+          </form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-block">Sign In</a>
+          <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-block">Create Account</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-drawer-footer">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:1.05rem; color:var(--espresso); margin-bottom:0.35rem;">
+        “Life is better with coffee and sweet moments.”
+      </p>
+      <p>Mon – Sun: 8:00 AM – 10:30 PM</p>
+    </div>
+  </aside>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-heading reveal">
+          <span class="eyebrow eyebrow--center">Welcome Back</span>
+          <h1>Sign In to The Saffron Nook</h1>
+          <p>Pick up right where you left off — your favourite corner of the Nook is just a username away.</p>
+        </div>
+
+        <div class="auth-shell reveal reveal-delay-1">
+          <aside class="auth-aside">
+            <div>
+              <span class="auth-aside-eyebrow">The Saffron Nook · Member Table</span>
+              <p class="auth-aside-title">Your quiet corner is waiting.</p>
+              <p class="auth-aside-text">
+                Sign in to keep your favourite bakes, combos and warm café moments close at hand.
+              </p>
+            </div>
+
+            <ul class="auth-perks">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Save your favourite menu picks &amp; combos</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Hear about seasonal specials first</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>A warmer welcome at every visit</span>
+              </li>
+            </ul>
+
+            <p class="auth-quote">
+              “Life is better with coffee and sweet moments.”
+              <span>The Saffron Nook</span>
+            </p>
+          </aside>
+
+          <div class="form-card auth-card">
+            <h2>Welcome Back</h2>
+            <p>Enter your username and password to sign in to your account.</p>
+
+            {% if messages %}
+            <div class="auth-messages">
+              {% for message in messages %}
+              <div class="form-notice {{ message.tags|default:'success' }}" role="status">{{ message }}</div>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if form.non_field_errors %}
+            <div class="form-notice error" role="alert">
+              {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" action="" novalidate>
+              {% csrf_token %}
+
+              <div class="form-group auth-field">
+                <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                <ul class="field-error">
+                  {% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+              </div>
+
+              <div class="form-group auth-field">
+                <div class="auth-label-row">
+                  <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
+                </div>
+                <div class="auth-input-wrap">
+                  {{ form.password }}
+                  <button type="button" class="password-toggle" data-password-toggle="{{ form.password.id_for_label }}" aria-label="Show password" aria-pressed="false">
+                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                      <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                  </button>
+                </div>
+                {% if form.password.errors %}
+                <ul class="field-error">
+                  {% for error in form.password.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block auth-submit">Sign In</button>
+            </form>
+
+            <p class="auth-switch">
+              New to The Saffron Nook? <a href="{% url 'accounts:signup' %}">Create an account</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="37" height="37" rx="18.5" stroke="#D9B078" stroke-width="1.3"/>
+              <path d="M12 24.5C12 28.642 15.582 31 20 31C24.418 31 28 28.642 28 24.5V19H12V24.5Z" stroke="#D9B078" stroke-width="1.4"/>
+              <path d="M28 20.5H30C31.38 20.5 32.5 21.62 32.5 23C32.5 24.38 31.38 25.5 30 25.5H28" stroke="#D9B078" stroke-width="1.3"/>
+              <path d="M17.5 14.5C17.5 12.6 19.5 12.2 19.5 10.2" stroke="#D9B078" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M22.5 15C22.5 13.4 24 12.8 24 11" stroke="#D9B078" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">The Saffron Nook</span>
+              <span class="brand-sub">Cafe &amp; Patisserie</span>
+            </span>
+          </a>
+          <p class="footer-tagline">“A Little Taste of Happiness in Every Bite.”</p>
+          <p class="footer-desc">
+            A calm, warm cafe experience uniting specialty coffee, delicate patisserie, and heartfelt hospitality across India.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/menu.html">Food Menu</a></li>
+            <li><a href="/combos.html">Combo Offers</a></li>
+            <li><a href="/reviews.html">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Brand</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/locations.html">Our Locations</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-meta">
+          <h4>Hours &amp; Contact</h4>
+          <p>Mon – Sun: 8:00 AM – 10:30 PM</p>
+          <p><a href="mailto:hello@thesaffronnook.example">hello@thesaffronnook.example</a></p>
+          <p>+91 00000 00000</p>
+          <p style="font-size:0.76rem; color:rgba(242,235,224,0.5);">Placeholder contact details</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> THE SAFFRON NOOK. All rights reserved.</span>
+        <span>Life is better with coffee and sweet moments.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
